@@ -14,7 +14,7 @@ SimpleList<T>::~SimpleList(){
 
 template<class T>
 T SimpleList<T>::at(int index) const{
-    if(index >= CAPACITY || index < 0){
+    if(index >= numElements || index < 0){
         throw InvalidIndexException(); 
     }
     return elements[index];
