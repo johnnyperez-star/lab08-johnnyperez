@@ -1,5 +1,6 @@
 #include "SimpleList.h"
 #include <iostream>
+#include<type_traits>
 
 template<class T>
 SimpleList<T>::SimpleList(){
@@ -9,6 +10,11 @@ SimpleList<T>::SimpleList(){
 
 template<class T>
 SimpleList<T>::~SimpleList(){
+    if constexpr (std::is_pointer<T>::value){
+        for(int i = 0; i < numElements; i++){
+            delete elements[i];
+        }
+    }
     delete[] elements;
 }
 
@@ -67,6 +73,9 @@ void SimpleList<T>::remove(int index){
     }
     if (index < 0 || index >= numElements){
         throw InvalidIndexException();
+    }
+    if constexpr (std::is_pointer<T>::value){
+        delete elements[index];
     }
     for(int i = index; i < numElements - 1; i++){
         elements[i] = elements[i + 1];
