@@ -4,18 +4,19 @@
 template<class T>
 SimpleList<T>::SimpleList(){
     numElements = 0;
-    elements = new T[CAPACITY];
+    elements = new T[CAPACITY]();
 }
 
 template<class T>
 SimpleList<T>::~SimpleList(){
-    delete elements[];
+    delete[] elements;
 }
 
 template<class T>
 T SimpleList<T>::at(int index) const{
-    if(index > 10) { throw InvalidIndexException }
-
+    if(index >= CAPACITY || index < 0){
+        throw InvalidIndexException(); 
+    }
     return elements[index];
 }
 
@@ -32,7 +33,7 @@ bool SimpleList<T>::empty() const{
 template<class T>
 T SimpleList<T>::first() const{
     if (numElements == 0){
-        throw EmptyListException;
+        throw EmptyListException();
     }
     return elements[0];
 }
@@ -40,9 +41,9 @@ T SimpleList<T>::first() const{
 template<class T>
 T SimpleList<T>::last() const{
     if (numElements == 0){
-        throw EmptyListException;
+        throw EmptyListException();
     }
-    return elements[10];
+    return elements[numElements - 1];
 }
 
 template<class T>
@@ -53,7 +54,22 @@ int SimpleList<T>::getNumElements() const{
 template<class T>
 void SimpleList<T>::insert(T item){
     if (numElements == CAPACITY){
-        throw FullListException;
+        throw FullListException();
     }
-    
+    elements[numElements] = item;
+    numElements++;
+}
+
+template<class T> 
+void SimpleList<T>::remove(int index){
+    if (numElements == 0){
+        throw EmptyListException();
+    }
+    if (index < 0 || index >= numElements){
+        throw InvalidIndexException();
+    }
+    for(int i = index; i < numElements - 1; i++){
+        elements[i] = elements[i + 1];
+    }
+    numElements--;
 }
